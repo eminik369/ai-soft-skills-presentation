@@ -658,18 +658,15 @@
         }
 
         /* Animations for slide content */
-        .slide.active .animate-in {
-            animation: fadeUp 0.6s forwards;
-        }
-
-        .slide.active .animate-in:nth-child(1) { animation-delay: 0.1s; }
-        .slide.active .animate-in:nth-child(2) { animation-delay: 0.2s; }
-        .slide.active .animate-in:nth-child(3) { animation-delay: 0.3s; }
-        .slide.active .animate-in:nth-child(4) { animation-delay: 0.4s; }
-        .slide.active .animate-in:nth-child(5) { animation-delay: 0.5s; }
-
         .animate-in {
             opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .animate-in.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -869,14 +866,27 @@
     const counter = document.getElementById('counter');
     const total = slides.length;
 
+    function animateSlideContent(slide) {
+        const items = slide.querySelectorAll('.animate-in');
+        items.forEach(el => el.classList.remove('visible'));
+        items.forEach((el, i) => {
+            setTimeout(() => el.classList.add('visible'), 100 + i * 100);
+        });
+    }
+
     function goToSlide(n) {
         slides[current].classList.remove('active');
+        slides[current].querySelectorAll('.animate-in').forEach(el => el.classList.remove('visible'));
         dots[current].classList.remove('active');
         current = n;
         slides[current].classList.add('active');
         dots[current].classList.add('active');
         counter.textContent = `${current + 1} / ${total}`;
+        animateSlideContent(slides[current]);
     }
+
+    // Animate first slide on load
+    animateSlideContent(slides[0]);
 
     function nextSlide() {
         if (current < total - 1) goToSlide(current + 1);
