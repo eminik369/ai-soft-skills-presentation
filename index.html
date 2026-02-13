@@ -5,20 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI & Soft Skills in the Company</title>
     <link rel="icon" href="data:,">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html, body {
             height: 100%;
             overflow: hidden;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #080d1a;
+            color: #f1f5f9;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ========= SLIDE SYSTEM ========= */
         .slide {
             display: none;
             width: 100vw;
@@ -26,499 +25,467 @@
             position: relative;
             overflow: hidden;
         }
-        .slide.active {
-            display: flex;
-        }
+        .slide.active { display: flex; }
 
-        .slide-footer {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            padding: 1.25rem 4rem;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.7rem;
-            color: rgba(148,163,184,0.5);
+        /* ============ BACKGROUNDS ============ */
+        .bg-mesh {
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
         }
+        .bg-mesh .orb {
+            position: absolute; border-radius: 50%; filter: blur(100px);
+        }
+        .bg-mesh .orb1 { width: 600px; height: 600px; top: -15%; right: -10%; background: rgba(59,130,246,0.08); }
+        .bg-mesh .orb2 { width: 500px; height: 500px; bottom: -20%; left: -10%; background: rgba(139,92,246,0.06); }
+        .bg-mesh .orb3 { width: 400px; height: 400px; top: 40%; left: 50%; background: rgba(16,185,129,0.04); }
 
-        /* ========= TITLE SLIDE ========= */
+        /* ============ TITLE SLIDE ============ */
         .slide-title {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
+            background: #080d1a;
         }
-        .slide-title .content {
-            position: relative; z-index: 1;
-            max-width: 900px; padding: 2rem;
-        }
+        .slide-title .z { position: relative; z-index: 1; max-width: 850px; padding: 2rem; }
         .slide-title .overline {
-            font-size: 0.85rem; font-weight: 600;
-            letter-spacing: 0.2em; text-transform: uppercase;
-            color: #60a5fa; margin-bottom: 1.5rem;
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.25em; text-transform: uppercase;
+            color: #60a5fa; margin-bottom: 2rem;
         }
         .slide-title h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            font-weight: 800; line-height: 1.1;
-            margin-bottom: 1.5rem; color: #f8fafc;
+            font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+            font-weight: 800; line-height: 1.08;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .slide-title .divider {
-            width: 60px; height: 3px;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            border-radius: 2px; margin: 2rem auto;
+        .slide-title .line {
+            width: 50px; height: 3px; margin: 0 auto 2rem;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 3px;
         }
-        .slide-title .subtitle {
-            font-size: 1.15rem; color: #94a3b8;
-            font-weight: 300; line-height: 1.6;
-            max-width: 600px; margin: 0 auto;
+        .slide-title .sub {
+            font-size: 1.15rem; color: #64748b; font-weight: 300;
+            line-height: 1.7; max-width: 550px; margin: 0 auto;
         }
-        .team-badge {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 100px; padding: 0.5rem 1.25rem;
-            font-size: 0.8rem; font-weight: 500;
-            color: #94a3b8; margin-top: 2.5rem;
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            margin-top: 3rem; padding: 0.55rem 1.4rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 100px; font-size: 0.78rem;
+            font-weight: 500; color: #64748b;
         }
-        .team-badge .dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: #22c55e;
-        }
+        .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
 
-        /* ========= SLIDE HEADER ========= */
-        .slide-header {
-            display: flex; align-items: center; gap: 1rem;
-            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-        }
-        .slide-number {
-            display: flex; align-items: center; justify-content: center;
-            width: 36px; height: 36px; border-radius: 10px;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
-        }
-        .slide-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.5rem, 3vw, 2.2rem);
-            font-weight: 800; color: #f8fafc;
-        }
-        .section-label {
-            font-size: 0.7rem; font-weight: 700;
-            letter-spacing: 0.15em; text-transform: uppercase;
-            color: #60a5fa; margin-bottom: 0.5rem;
-        }
-
-        /* ========= SLIDE 1 ========= */
+        /* ============ SLIDE 1 ============ */
         .slide-one {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             flex-direction: column;
-            padding: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+            padding: 3.5rem 5rem 5rem;
+            background: #080d1a;
         }
-        .slide-body {
+        .s-head {
+            display: flex; align-items: center; gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .s-num {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; font-weight: 800;
+        }
+        .s-head h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem; font-weight: 800;
+        }
+
+        .split {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: clamp(1.5rem, 3vw, 3rem);
+            gap: 3rem;
             flex: 1;
+            position: relative; z-index: 1;
         }
 
-        /* Impact Cards */
-        .impact-section {
-            display: flex; flex-direction: column;
-            gap: clamp(0.6rem, 1.2vw, 0.85rem);
-        }
-        .impact-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: clamp(0.8rem, 1.2vw, 1.1rem);
-            display: flex; gap: 0.9rem; align-items: flex-start;
-        }
-        .impact-card:hover {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(59,130,246,0.2);
-        }
-        .impact-icon {
-            width: 38px; height: 38px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; font-size: 1.1rem;
-        }
-        .impact-icon.blue { background: rgba(59,130,246,0.15); }
-        .impact-icon.purple { background: rgba(139,92,246,0.15); }
-        .impact-icon.emerald { background: rgba(16,185,129,0.15); }
-        .impact-icon.amber { background: rgba(245,158,11,0.15); }
-        .impact-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
-        .impact-card p { font-size: 0.78rem; color: #94a3b8; line-height: 1.5; }
-
-        /* Skill Cards */
-        .skills-section {
-            display: flex; flex-direction: column;
-            gap: clamp(0.6rem, 1.2vw, 0.85rem);
-        }
-        .skill-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: clamp(0.9rem, 1.3vw, 1.25rem);
-            position: relative; overflow: hidden;
-            border-left: 3px solid transparent;
-        }
-        .skill-card:hover { background: rgba(255,255,255,0.08); }
-        .skill-card.s1 { border-left-color: #3b82f6; }
-        .skill-card.s2 { border-left-color: #8b5cf6; }
-        .skill-card.s3 { border-left-color: #10b981; }
-        .skill-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
-        .s1 .skill-num { color: #60a5fa; }
-        .s2 .skill-num { color: #a78bfa; }
-        .s3 .skill-num { color: #34d399; }
-        .skill-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
-        .skill-card p { font-size: 0.78rem; color: #94a3b8; line-height: 1.5; }
-        .skill-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 100px; padding: 0.2rem 0.6rem;
-            font-size: 0.65rem; font-weight: 500;
-            color: #94a3b8; margin-top: 0.4rem;
-        }
-
-        /* ========= SLIDE 2 ========= */
-        .slide-two {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            flex-direction: column;
-            padding: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
-        }
-        .proposals-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: clamp(1rem, 2vw, 2rem);
-            flex: 1;
-        }
-        .proposal-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: clamp(1.25rem, 2vw, 1.75rem);
-            display: flex; flex-direction: column;
-            position: relative; overflow: hidden;
-        }
-        .proposal-card:hover {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(59,130,246,0.2);
-        }
-        .proposal-card .top-bar {
-            height: 3px; position: absolute;
-            top: 0; left: 0; right: 0;
-        }
-        .proposal-card:nth-child(1) .top-bar { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
-        .proposal-card:nth-child(2) .top-bar { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-        .proposal-card:nth-child(3) .top-bar { background: linear-gradient(90deg, #10b981, #34d399); }
-        .proposal-icon {
-            width: 48px; height: 48px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.3rem; margin-bottom: 1rem;
-        }
-        .proposal-card:nth-child(1) .proposal-icon { background: rgba(59,130,246,0.12); }
-        .proposal-card:nth-child(2) .proposal-icon { background: rgba(139,92,246,0.12); }
-        .proposal-card:nth-child(3) .proposal-icon { background: rgba(16,185,129,0.12); }
-        .proposal-num {
+        .col-label {
             font-size: 0.65rem; font-weight: 700;
-            letter-spacing: 0.15em; text-transform: uppercase;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: #60a5fa; margin-bottom: 1.2rem;
+        }
+
+        /* Impact bullets - cleaner, bigger */
+        .impact-list {
+            display: flex; flex-direction: column; gap: 1.5rem;
+        }
+        .impact-item {
+            display: flex; gap: 1rem; align-items: flex-start;
+        }
+        .impact-dot {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 1.15rem;
+        }
+        .impact-dot.d1 { background: rgba(59,130,246,0.12); }
+        .impact-dot.d2 { background: rgba(139,92,246,0.12); }
+        .impact-dot.d3 { background: rgba(16,185,129,0.12); }
+        .impact-item h4 {
+            font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem;
+        }
+        .impact-item p {
+            font-size: 0.9rem; color: #94a3b8; line-height: 1.6;
+        }
+
+        /* Skill cards - fewer, bigger */
+        .skill-stack {
+            display: flex; flex-direction: column; gap: 1.2rem;
+        }
+        .sk {
+            padding: 1.5rem 1.6rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            border-left: 4px solid transparent;
+        }
+        .sk:hover { background: rgba(255,255,255,0.05); }
+        .sk.sk1 { border-left-color: #3b82f6; }
+        .sk.sk2 { border-left-color: #8b5cf6; }
+        .sk.sk3 { border-left-color: #10b981; }
+        .sk-label {
+            font-size: 0.6rem; font-weight: 800;
+            letter-spacing: 0.12em; text-transform: uppercase;
             margin-bottom: 0.4rem;
         }
-        .proposal-card:nth-child(1) .proposal-num { color: #60a5fa; }
-        .proposal-card:nth-child(2) .proposal-num { color: #a78bfa; }
-        .proposal-card:nth-child(3) .proposal-num { color: #34d399; }
-        .proposal-card h3 {
-            font-size: clamp(0.95rem, 1.2vw, 1.1rem);
-            font-weight: 700; margin-bottom: 0.65rem; line-height: 1.3;
-        }
-        .proposal-card > p {
-            font-size: 0.8rem; color: #94a3b8;
-            line-height: 1.6; flex: 1;
-        }
-        .proposal-benefits {
-            margin-top: 1rem; padding-top: 0.75rem;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            display: flex; flex-direction: column; gap: 0.35rem;
-        }
-        .benefit {
-            display: flex; align-items: center; gap: 0.5rem;
-            font-size: 0.73rem; color: #94a3b8;
-        }
-        .benefit .ck { color: #22c55e; font-weight: 700; }
+        .sk1 .sk-label { color: #60a5fa; }
+        .sk2 .sk-label { color: #a78bfa; }
+        .sk3 .sk-label { color: #34d399; }
+        .sk h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+        .sk p { font-size: 0.88rem; color: #94a3b8; line-height: 1.55; }
 
-        /* ========= CLOSING SLIDE ========= */
+        /* ============ SLIDE 2 ============ */
+        .slide-two {
+            flex-direction: column;
+            padding: 3.5rem 5rem 5rem;
+            background: #080d1a;
+        }
+        .prop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            flex: 1;
+            position: relative; z-index: 1;
+        }
+        .prop {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 2rem 1.75rem;
+            display: flex; flex-direction: column;
+            position: relative; overflow: hidden;
+        }
+        .prop:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+        }
+        .prop-bar {
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        }
+        .prop:nth-child(1) .prop-bar { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .prop:nth-child(2) .prop-bar { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .prop:nth-child(3) .prop-bar { background: linear-gradient(90deg, #10b981, #34d399); }
+
+        .prop-ico {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.25rem;
+        }
+        .prop:nth-child(1) .prop-ico { background: rgba(59,130,246,0.1); }
+        .prop:nth-child(2) .prop-ico { background: rgba(139,92,246,0.1); }
+        .prop:nth-child(3) .prop-ico { background: rgba(16,185,129,0.1); }
+
+        .prop-tag {
+            font-size: 0.6rem; font-weight: 800;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+        .prop:nth-child(1) .prop-tag { color: #60a5fa; }
+        .prop:nth-child(2) .prop-tag { color: #a78bfa; }
+        .prop:nth-child(3) .prop-tag { color: #34d399; }
+
+        .prop h3 {
+            font-size: 1.15rem; font-weight: 700;
+            line-height: 1.3; margin-bottom: 0.9rem;
+        }
+        .prop > p {
+            font-size: 0.88rem; color: #94a3b8;
+            line-height: 1.65; flex: 1;
+        }
+        .prop-bens {
+            margin-top: 1.25rem; padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex; flex-direction: column; gap: 0.5rem;
+        }
+        .ben {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.8rem; color: #94a3b8;
+        }
+        .ben b { color: #22c55e; font-weight: 700; }
+
+        /* ============ CLOSING ============ */
         .slide-closing {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             flex-direction: column;
             align-items: center; justify-content: center;
             text-align: center;
+            background: #080d1a;
         }
-        .slide-closing .content { position: relative; z-index: 1; }
-        .closing-quote {
+        .slide-closing .z { position: relative; z-index: 1; padding: 2rem; }
+        .cq {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            font-size: clamp(2rem, 4vw, 3.2rem);
             font-weight: 800; line-height: 1.25;
-            max-width: 700px; margin: 0 auto 2rem;
-            color: #f8fafc;
+            max-width: 680px; margin: 0 auto 1.5rem;
+            font-style: italic;
+            background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .closing-sub {
-            font-size: 1.05rem; color: #94a3b8;
-            font-weight: 300; margin-bottom: 3rem;
+        .cs {
+            font-size: 1.1rem; color: #64748b;
+            font-weight: 300; margin-bottom: 2.5rem;
         }
-        .closing-cta {
-            display: inline-flex; align-items: center; gap: 0.75rem;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        .cbtn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: linear-gradient(135deg, #3b82f6, #7c3aed);
             border: none; border-radius: 100px;
-            padding: 0.85rem 2rem; color: white;
-            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            padding: 0.8rem 2rem; color: white;
+            font-size: 0.85rem; font-weight: 600; cursor: pointer;
         }
-        .closing-cta:hover { box-shadow: 0 0 40px rgba(59,130,246,0.3); }
+        .cbtn:hover { box-shadow: 0 0 50px rgba(59,130,246,0.25); }
 
-        /* ========= NAVIGATION ========= */
+        /* ============ FOOTER ============ */
+        .sf {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1rem 5rem;
+            display: flex; justify-content: space-between;
+            font-size: 0.68rem; color: rgba(100,116,139,0.4);
+        }
+
+        /* ============ NAV ============ */
         .nav {
-            position: fixed; bottom: 2rem; left: 50%;
+            position: fixed; bottom: 1.75rem; left: 50%;
             transform: translateX(-50%);
-            display: flex; align-items: center; gap: 1rem;
+            display: flex; align-items: center; gap: 0.9rem;
             z-index: 100;
-            background: rgba(15,23,42,0.85);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 100px; padding: 0.6rem 1.25rem;
+            background: rgba(8,13,26,0.9);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 100px; padding: 0.5rem 1.1rem;
         }
-        .nav-dots { display: flex; gap: 0.5rem; }
-        .nav-dot {
+        .nav-dots { display: flex; gap: 0.45rem; }
+        .nd {
             width: 8px; height: 8px; border-radius: 50%;
-            background: rgba(255,255,255,0.15); cursor: pointer;
+            background: rgba(255,255,255,0.12); cursor: pointer;
+            transition: all 0.25s;
         }
-        .nav-dot.active {
+        .nd.a {
             background: #3b82f6;
-            box-shadow: 0 0 10px rgba(59,130,246,0.4);
-            width: 24px; border-radius: 4px;
+            box-shadow: 0 0 12px rgba(59,130,246,0.4);
+            width: 22px; border-radius: 4px;
         }
-        .nav-btn {
-            width: 32px; height: 32px; border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.08);
-            background: transparent; color: #94a3b8;
+        .nb {
+            width: 30px; height: 30px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.07);
+            background: transparent; color: #64748b;
             cursor: pointer; display: flex;
             align-items: center; justify-content: center;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
-        .nav-btn:hover { background: rgba(255,255,255,0.08); color: #f8fafc; }
-        .nav-counter {
-            font-size: 0.7rem; font-weight: 600;
-            color: #94a3b8; min-width: 40px; text-align: center;
+        .nb:hover { background: rgba(255,255,255,0.06); color: #f1f5f9; }
+        .nc {
+            font-size: 0.68rem; font-weight: 600;
+            color: #64748b; min-width: 36px; text-align: center;
         }
 
         @media (max-width: 900px) {
-            .slide-body { grid-template-columns: 1fr; overflow-y: auto; }
-            .proposals-grid { grid-template-columns: 1fr; overflow-y: auto; }
+            .split { grid-template-columns: 1fr; overflow-y: auto; }
+            .prop-grid { grid-template-columns: 1fr; overflow-y: auto; }
+            .slide-one, .slide-two { padding: 2rem; }
         }
     </style>
 </head>
 <body>
 
-<!-- TITLE -->
+<!-- ===== TITLE ===== -->
 <div class="slide slide-title active">
-    <div class="content">
+    <div class="bg-mesh"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+    <div class="z">
         <div class="overline">Luiss Business School — Group Presentation</div>
-        <h1>How Does Artificial Intelligence Impact the Soft Skills Required in the Company?</h1>
-        <div class="divider"></div>
-        <p class="subtitle">A strategic analysis of AI's transformative effect on professional competencies and three actionable proposals for integration</p>
-        <div class="team-badge">
-            <span class="dot"></span>
-            Consulting Team — February 2026
-        </div>
+        <h1>How Does AI Impact the Soft Skills Required in the Company?</h1>
+        <div class="line"></div>
+        <p class="sub">A strategic reflection on AI's transformative effect on professional competencies and actionable proposals for integration.</p>
+        <div class="badge"><span class="dot"></span> Consulting Team — February 2026</div>
     </div>
-    <div class="slide-footer">
-        <span></span>
-        <span>Press → or click to navigate</span>
-    </div>
+    <div class="sf"><span></span><span>Press → to navigate</span></div>
 </div>
 
-<!-- SLIDE 1: IMPACT & SKILLS -->
+<!-- ===== SLIDE 1 ===== -->
 <div class="slide slide-one">
-    <div class="slide-header">
-        <div class="slide-number">01</div>
-        <h2>AI's Impact & The New Must-Have Skills</h2>
+    <div class="bg-mesh"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+    <div class="s-head">
+        <div class="s-num">01</div>
+        <h2>AI's Impact & Must-Have Skills</h2>
     </div>
-    <div class="slide-body">
-        <div class="impact-section">
-            <div class="section-label">Main Impact of AI in Companies</div>
-            <div class="impact-card">
-                <div class="impact-icon blue">⚙</div>
-                <div>
-                    <h4>Automation of Routine Work</h4>
-                    <p>AI takes over repetitive, rule-based tasks — freeing professionals to focus on strategy, creativity, and high-value problem-solving.</p>
+    <div class="split">
+        <div>
+            <div class="col-label">Main Impact of AI in Companies</div>
+            <div class="impact-list">
+                <div class="impact-item">
+                    <div class="impact-dot d1">⚡</div>
+                    <div>
+                        <h4>Automation Frees Human Potential</h4>
+                        <p>AI handles repetitive tasks, letting professionals focus on creativity, strategy, and meaningful problem-solving.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="impact-card">
-                <div class="impact-icon purple">★</div>
-                <div>
-                    <h4>Augmented Decision-Making</h4>
-                    <p>Real-time data analysis and predictive models empower faster, more accurate decisions — but require human judgment to interpret and act.</p>
+                <div class="impact-item">
+                    <div class="impact-dot d2">★</div>
+                    <div>
+                        <h4>Smarter, Faster Decisions</h4>
+                        <p>Real-time analytics and predictive models empower better decisions — but still require human judgment and context.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="impact-card">
-                <div class="impact-icon emerald">⇄</div>
-                <div>
-                    <h4>Redefined Roles & Collaboration</h4>
-                    <p>New hybrid roles emerge at the intersection of technology and human expertise, demanding cross-functional collaboration and adaptability.</p>
-                </div>
-            </div>
-            <div class="impact-card">
-                <div class="impact-icon amber">⚡</div>
-                <div>
-                    <h4>Accelerated Innovation Cycles</h4>
-                    <p>AI compresses product development timelines, requiring teams to learn, iterate, and pivot continuously at unprecedented speed.</p>
+                <div class="impact-item">
+                    <div class="impact-dot d3">⇄</div>
+                    <div>
+                        <h4>New Hybrid Roles Emerge</h4>
+                        <p>The future workforce blends tech fluency with human expertise, demanding constant adaptability and cross-functional collaboration.</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="skills-section">
-            <div class="section-label">3 Behavioural Skills That Are a Must-Have</div>
-            <div class="skill-card s1">
-                <div class="skill-num">Skill 01</div>
-                <h4>Adaptive Thinking & Continuous Learning</h4>
-                <p>AI evolves rapidly, reshaping tools and workflows. Professionals who embrace lifelong learning and quickly adapt to new paradigms will thrive — those who don't will be replaced not by AI, but by people who use AI.</p>
-                <span class="skill-tag">Growth Mindset · Agility</span>
-            </div>
-            <div class="skill-card s2">
-                <div class="skill-num">Skill 02</div>
-                <h4>Emotional Intelligence & Empathy</h4>
-                <p>As machines handle logic, the human capacity for empathy, trust-building, and interpersonal understanding becomes the ultimate competitive advantage in leadership, sales, and team dynamics.</p>
-                <span class="skill-tag">EQ · Relationship Building</span>
-            </div>
-            <div class="skill-card s3">
-                <div class="skill-num">Skill 03</div>
-                <h4>Critical Thinking & Ethical Judgment</h4>
-                <p>AI generates outputs at scale, but humans must evaluate accuracy, challenge biases, and make responsible decisions. Ethical judgment ensures AI is used for good — not just for efficiency.</p>
-                <span class="skill-tag">Analysis · Ethics · Accountability</span>
+        <div>
+            <div class="col-label">3 Behavioural Skills That Are a Must-Have</div>
+            <div class="skill-stack">
+                <div class="sk sk1">
+                    <div class="sk-label">Skill 01</div>
+                    <h4>Adaptive Thinking & Continuous Learning</h4>
+                    <p>You won't be replaced by AI — you'll be replaced by someone who uses it. Lifelong learning is no longer optional.</p>
+                </div>
+                <div class="sk sk2">
+                    <div class="sk-label">Skill 02</div>
+                    <h4>Emotional Intelligence & Empathy</h4>
+                    <p>Machines handle logic; humans own connection. EQ is the ultimate competitive edge in leadership and teamwork.</p>
+                </div>
+                <div class="sk sk3">
+                    <div class="sk-label">Skill 03</div>
+                    <h4>Critical Thinking & Ethical Judgment</h4>
+                    <p>AI generates answers at scale — humans must evaluate, challenge bias, and ensure responsible use.</p>
+                </div>
             </div>
         </div>
     </div>
-    <div class="slide-footer">
-        <span>AI & Soft Skills in the Company</span>
-        <span>Slide 1 of 2</span>
-    </div>
+    <div class="sf"><span>AI & Soft Skills in the Company</span><span>Slide 1 of 2</span></div>
 </div>
 
-<!-- SLIDE 2: PROPOSALS -->
+<!-- ===== SLIDE 2 ===== -->
 <div class="slide slide-two">
-    <div class="slide-header">
-        <div class="slide-number">02</div>
+    <div class="bg-mesh"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+    <div class="s-head">
+        <div class="s-num">02</div>
         <h2>Three Proposals to Integrate Soft Skills & AI</h2>
     </div>
-    <div class="proposals-grid">
-        <div class="proposal-card">
-            <div class="top-bar"></div>
-            <div class="proposal-icon">💡</div>
-            <div class="proposal-num">Proposal 01</div>
-            <h3>AI-Augmented Collaborative Decision Rooms</h3>
-            <p>Deploy AI-powered analytics dashboards in team strategy sessions. While AI surfaces real-time data, trends, and scenario simulations, cross-functional teams apply <strong>critical thinking</strong> and <strong>empathy</strong> to interpret insights, debate alternatives, and reach consensus — blending machine intelligence with human wisdom.</p>
-            <div class="proposal-benefits">
-                <div class="benefit"><span class="ck">✓</span> Better decisions through data + human judgment</div>
-                <div class="benefit"><span class="ck">✓</span> Strengthens collaboration and debate culture</div>
-                <div class="benefit"><span class="ck">✓</span> Reduces cognitive bias in strategic planning</div>
+    <div class="prop-grid">
+        <div class="prop">
+            <div class="prop-bar"></div>
+            <div class="prop-ico">💡</div>
+            <div class="prop-tag">Proposal 01</div>
+            <h3>AI-Augmented Decision Rooms</h3>
+            <p>Use AI dashboards in team strategy sessions. Let data inform — and let <strong>human debate and empathy</strong> decide. Blending machine speed with collective wisdom.</p>
+            <div class="prop-bens">
+                <div class="ben"><b>✓</b> Data + human judgment combined</div>
+                <div class="ben"><b>✓</b> Reduces cognitive bias</div>
             </div>
         </div>
-        <div class="proposal-card">
-            <div class="top-bar"></div>
-            <div class="proposal-icon">🎓</div>
-            <div class="proposal-num">Proposal 02</div>
-            <h3>Personalized AI Learning & Coaching Companions</h3>
-            <p>Implement AI-driven coaching platforms that assess each employee's soft skill profile, identify gaps, and deliver <strong>tailored micro-learning paths</strong>. The AI tracks progress and adapts content in real time, while human mentors provide the emotional support and accountability that technology cannot replicate.</p>
-            <div class="proposal-benefits">
-                <div class="benefit"><span class="ck">✓</span> Scalable, individualized development plans</div>
-                <div class="benefit"><span class="ck">✓</span> Continuous feedback loop accelerates growth</div>
-                <div class="benefit"><span class="ck">✓</span> Combines AI efficiency with human mentorship</div>
+        <div class="prop">
+            <div class="prop-bar"></div>
+            <div class="prop-ico">🎓</div>
+            <div class="prop-tag">Proposal 02</div>
+            <h3>AI-Powered Coaching Companions</h3>
+            <p>Deploy platforms that assess each employee's soft skill gaps, deliver <strong>tailored learning paths</strong>, and pair AI insights with human mentors for accountability.</p>
+            <div class="prop-bens">
+                <div class="ben"><b>✓</b> Personalized development at scale</div>
+                <div class="ben"><b>✓</b> AI efficiency + human mentorship</div>
             </div>
         </div>
-        <div class="proposal-card">
-            <div class="top-bar"></div>
-            <div class="proposal-icon">🔁</div>
-            <div class="proposal-num">Proposal 03</div>
-            <h3>Human-AI Feedback Loops for Team Effectiveness</h3>
-            <p>Use AI tools to analyze communication patterns, meeting dynamics, and collaboration metrics across teams. Pair these insights with <strong>human-led coaching sessions</strong> where managers use the data to foster empathy, resolve conflicts, and build psychological safety — creating a culture of continuous improvement.</p>
-            <div class="proposal-benefits">
-                <div class="benefit"><span class="ck">✓</span> Data-driven insights into team health</div>
-                <div class="benefit"><span class="ck">✓</span> Empowers managers with actionable intelligence</div>
-                <div class="benefit"><span class="ck">✓</span> Builds trust and psychological safety at scale</div>
+        <div class="prop">
+            <div class="prop-bar"></div>
+            <div class="prop-ico">🔁</div>
+            <div class="prop-tag">Proposal 03</div>
+            <h3>Human-AI Feedback Loops</h3>
+            <p>AI analyzes communication and collaboration patterns. Managers use these insights in <strong>coaching sessions</strong> to build trust, resolve conflicts, and grow team health.</p>
+            <div class="prop-bens">
+                <div class="ben"><b>✓</b> Data-driven team insights</div>
+                <div class="ben"><b>✓</b> Builds psychological safety</div>
             </div>
         </div>
     </div>
-    <div class="slide-footer">
-        <span>AI & Soft Skills in the Company</span>
-        <span>Slide 2 of 2</span>
-    </div>
+    <div class="sf"><span>AI & Soft Skills in the Company</span><span>Slide 2 of 2</span></div>
 </div>
 
-<!-- CLOSING -->
+<!-- ===== CLOSING ===== -->
 <div class="slide slide-closing">
-    <div class="content">
-        <p class="closing-quote">"The future belongs to those who combine the power of AI with the depth of human skills."</p>
-        <p class="closing-sub">Thank you for your attention.</p>
-        <button class="closing-cta" onclick="goToSlide(0)">← Back to Start</button>
+    <div class="bg-mesh"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+    <div class="z">
+        <p class="cq">"The future belongs to those who combine the power of AI with the depth of human skills."</p>
+        <p class="cs">Thank you for your attention.</p>
+        <button class="cbtn" onclick="goToSlide(0)">← Restart</button>
     </div>
-    <div class="slide-footer">
-        <span>AI & Soft Skills in the Company</span>
-        <span>Luiss Business School — 2026</span>
-    </div>
+    <div class="sf"><span>AI & Soft Skills in the Company</span><span>Luiss Business School — 2026</span></div>
 </div>
 
 <!-- NAV -->
 <nav class="nav">
-    <button class="nav-btn" onclick="prevSlide()">←</button>
+    <button class="nb" onclick="prevSlide()">←</button>
     <div class="nav-dots">
-        <div class="nav-dot active" onclick="goToSlide(0)"></div>
-        <div class="nav-dot" onclick="goToSlide(1)"></div>
-        <div class="nav-dot" onclick="goToSlide(2)"></div>
-        <div class="nav-dot" onclick="goToSlide(3)"></div>
+        <div class="nd a" onclick="goToSlide(0)"></div>
+        <div class="nd" onclick="goToSlide(1)"></div>
+        <div class="nd" onclick="goToSlide(2)"></div>
+        <div class="nd" onclick="goToSlide(3)"></div>
     </div>
-    <span class="nav-counter" id="counter">1 / 4</span>
-    <button class="nav-btn" onclick="nextSlide()">→</button>
+    <span class="nc" id="c">1 / 4</span>
+    <button class="nb" onclick="nextSlide()">→</button>
 </nav>
 
 <script>
-    var current = 0;
-    var slides = document.querySelectorAll('.slide');
-    var dots = document.querySelectorAll('.nav-dot');
-    var counter = document.getElementById('counter');
-    var total = slides.length;
+    var cur = 0;
+    var sl = document.querySelectorAll('.slide');
+    var dt = document.querySelectorAll('.nd');
+    var ct = document.getElementById('c');
+    var tot = sl.length;
 
     function goToSlide(n) {
-        slides[current].classList.remove('active');
-        slides[current].style.display = 'none';
-        dots[current].classList.remove('active');
-        current = n;
-        slides[current].style.display = 'flex';
-        slides[current].classList.add('active');
-        dots[current].classList.add('active');
-        counter.textContent = (current + 1) + ' / ' + total;
+        sl[cur].style.display = 'none';
+        sl[cur].classList.remove('active');
+        dt[cur].classList.remove('a');
+        cur = n;
+        sl[cur].style.display = 'flex';
+        sl[cur].classList.add('active');
+        dt[cur].classList.add('a');
+        ct.textContent = (cur + 1) + ' / ' + tot;
     }
-
-    function nextSlide() {
-        if (current < total - 1) goToSlide(current + 1);
-    }
-
-    function prevSlide() {
-        if (current > 0) goToSlide(current - 1);
-    }
+    function nextSlide() { if (cur < tot - 1) goToSlide(cur + 1); }
+    function prevSlide() { if (cur > 0) goToSlide(cur - 1); }
 
     document.addEventListener('keydown', function(e) {
         if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
     });
-
-    var touchStartX = 0;
-    document.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; });
+    var tx = 0;
+    document.addEventListener('touchstart', function(e) { tx = e.touches[0].clientX; });
     document.addEventListener('touchend', function(e) {
-        var diff = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 50) {
-            if (diff > 0) nextSlide(); else prevSlide();
-        }
+        var d = tx - e.changedTouches[0].clientX;
+        if (Math.abs(d) > 50) { d > 0 ? nextSlide() : prevSlide(); }
     });
 </script>
-
 </body>
 </html>
